@@ -13,7 +13,14 @@ import {
 } from "react-native";
 import { Picker } from "@react-native-picker/picker";
 import { fetchSeasonDrivers, fetchSeasonYears } from "../api/f1Api";
-import { colors } from "../theme";
+import {
+  borderRadius,
+  colors,
+  fontSize,
+  fontWeight,
+  sizes,
+  spacing,
+} from "../theme";
 import type { DriverCore } from "../types/f1";
 
 const MIN_CHARS = 4;
@@ -111,7 +118,7 @@ export function SearchScreen() {
   if (loadingYears) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#ffffff" />
+        <ActivityIndicator size="large" color={colors.white} />
       </View>
     );
   }
@@ -144,7 +151,7 @@ export function SearchScreen() {
             <View style={styles.yearFieldChevronWrap}>
               <Ionicons
                 name="chevron-down"
-                size={20}
+                size={sizes.iconMd}
                 color={colors.textMuted}
               />
             </View>
@@ -170,7 +177,7 @@ export function SearchScreen() {
                       if (draftYear != null) setYear(draftYear);
                       setYearPickerOpen(false);
                     }}
-                    hitSlop={12}
+                    hitSlop={spacing.base}
                     accessibilityRole="button"
                     accessibilityLabel="Listo"
                   >
@@ -293,7 +300,7 @@ export function SearchScreen() {
 
       {loadingDrivers ? (
         <View style={styles.fullScreenLoader} pointerEvents="auto">
-          <ActivityIndicator size="large" color="#ffffff" />
+          <ActivityIndicator size="large" color={colors.white} />
         </View>
       ) : null}
     </View>
@@ -316,43 +323,43 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "rgba(11, 15, 26, 0.65)",
+    backgroundColor: colors.overlayLoader,
     zIndex: 20,
   },
   list: {
     flex: 1,
   },
   yearBar: {
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 14,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.base,
+    paddingBottom: spacing.mdL,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
     backgroundColor: colors.background,
   },
   form: {
-    paddingBottom: 16,
-    marginBottom: 8,
+    paddingBottom: spacing.lg,
+    marginBottom: spacing.smd,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
   label: {
     color: colors.textMuted,
-    fontSize: 12,
-    marginBottom: 6,
+    fontSize: fontSize.caption,
+    marginBottom: spacing.sm,
     textTransform: "uppercase",
     letterSpacing: 0.6,
   },
   yearField: {
     flexDirection: "row",
     alignItems: "center",
-    borderRadius: 10,
+    borderRadius: borderRadius.lg,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    marginBottom: 14,
+    paddingVertical: spacing.base,
+    paddingHorizontal: spacing.mdL,
+    marginBottom: spacing.mdL,
   },
   yearFieldInBar: {
     marginBottom: 0,
@@ -366,19 +373,19 @@ const styles = StyleSheet.create({
   },
   yearFieldValue: {
     color: colors.text,
-    fontSize: 22,
-    fontWeight: "800",
+    fontSize: fontSize.hero,
+    fontWeight: fontWeight.extrabold,
     letterSpacing: 0.5,
   },
   yearFieldHint: {
     color: colors.textMuted,
-    fontSize: 13,
-    marginTop: 4,
+    fontSize: fontSize.body,
+    marginTop: spacing.xs,
   },
   yearFieldChevronWrap: {
-    marginLeft: 8,
-    padding: 4,
-    borderRadius: 8,
+    marginLeft: spacing.smd,
+    padding: spacing.xs,
+    borderRadius: borderRadius.md,
     backgroundColor: colors.surfaceMuted,
     borderWidth: 1,
     borderColor: colors.border,
@@ -389,14 +396,14 @@ const styles = StyleSheet.create({
   },
   modalBackdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(0,0,0,0.55)",
+    backgroundColor: colors.modalBackdrop,
   },
   modalSheet: {
     backgroundColor: colors.surface,
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    paddingBottom: 28,
-    paddingHorizontal: 16,
+    borderTopLeftRadius: borderRadius.sheet,
+    borderTopRightRadius: borderRadius.sheet,
+    paddingBottom: spacing.sheetBottom,
+    paddingHorizontal: spacing.lg,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -404,32 +411,32 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: 14,
+    paddingVertical: spacing.mdL,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
   modalTitle: {
     color: colors.text,
-    fontSize: 17,
-    fontWeight: "700",
+    fontSize: fontSize.title,
+    fontWeight: fontWeight.bold,
   },
   modalDone: {
-    color: "#ffffff",
-    fontSize: 17,
-    fontWeight: "700",
+    color: colors.white,
+    fontSize: fontSize.title,
+    fontWeight: fontWeight.bold,
   },
   modalHelper: {
     color: colors.textMuted,
-    fontSize: 13,
-    marginTop: 10,
-    marginBottom: 4,
+    fontSize: fontSize.body,
+    marginTop: spacing.md,
+    marginBottom: spacing.xs,
   },
   modalPickerWrap: {
-    borderRadius: 10,
+    borderRadius: borderRadius.lg,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.background,
-    marginBottom: 4,
+    marginBottom: spacing.xs,
     overflow: "hidden",
   },
   modalPicker: {
@@ -437,75 +444,75 @@ const styles = StyleSheet.create({
   },
   input: {
     backgroundColor: colors.surface,
-    borderRadius: 10,
+    borderRadius: borderRadius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: spacing.mdL,
+    paddingVertical: spacing.base,
     color: colors.text,
-    fontSize: 16,
-    marginBottom: 8,
+    fontSize: fontSize.input,
+    marginBottom: spacing.smd,
   },
   warn: {
-    color: "#fbbf24",
-    fontSize: 12,
-    marginBottom: 10,
+    color: colors.warning,
+    fontSize: fontSize.caption,
+    marginBottom: spacing.md,
   },
 
   errorBanner: {
-    color: "#fca5a5",
-    marginBottom: 12,
+    color: colors.error,
+    marginBottom: spacing.base,
   },
   listContent: {
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 32,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.xxxl,
     flexGrow: 1,
   },
   resultHeader: {
     color: colors.textMuted,
-    marginBottom: 12,
-    fontSize: 14,
+    marginBottom: spacing.base,
+    fontSize: fontSize.bodyLarge,
   },
   empty: {
     color: colors.textMuted,
     textAlign: "center",
-    marginTop: 24,
+    marginTop: spacing.xxl,
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    marginBottom: spacing.base,
     borderWidth: 1,
     borderColor: colors.border,
   },
   driverLine: {
     color: colors.text,
-    fontSize: 17,
-    fontWeight: "700",
+    fontSize: fontSize.title,
+    fontWeight: fontWeight.bold,
   },
   yearTag: {
     color: colors.accent,
-    fontWeight: "800",
+    fontWeight: fontWeight.extrabold,
   },
   sub: {
     color: colors.textMuted,
-    marginTop: 6,
-    fontSize: 14,
+    marginTop: spacing.sm,
+    fontSize: fontSize.bodyLarge,
   },
   linkBtn: {
     alignSelf: "flex-start",
-    marginTop: 12,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 8,
+    marginTop: spacing.base,
+    paddingVertical: spacing.smd,
+    paddingHorizontal: spacing.base,
+    borderRadius: borderRadius.md,
     backgroundColor: colors.surfaceMuted,
     borderWidth: 1,
     borderColor: colors.border,
   },
   linkText: {
-    color: "#ffffff",
-    fontWeight: "600",
+    color: colors.white,
+    fontWeight: fontWeight.semibold,
   },
 });

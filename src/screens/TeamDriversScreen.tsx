@@ -11,7 +11,7 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { fetchCurrentTeamDrivers } from '../api/f1Api';
 import { TeamLogo } from '../components/TeamLogo';
-import { colors } from '../theme';
+import { borderRadius, colors, fontSize, fontWeight, spacing } from '../theme';
 import type { TeamsStackParamList } from '../navigation/types';
 
 type Props = NativeStackScreenProps<TeamsStackParamList, 'TeamDrivers'>;
@@ -72,7 +72,7 @@ export function TeamDriversScreen({ route }: Props) {
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#ffffff" />
+        <ActivityIndicator size="large" color={colors.white} />
       </View>
     );
   }
@@ -166,25 +166,25 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
+    padding: spacing.xxl,
   },
   error: {
-    color: '#fca5a5',
+    color: colors.error,
     textAlign: 'center',
-    marginBottom: 12,
+    marginBottom: spacing.base,
   },
   retry: {
     backgroundColor: colors.accent,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 8,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderRadius: borderRadius.md,
   },
   retryText: {
-    color: '#fff',
-    fontWeight: '600',
+    color: colors.white,
+    fontWeight: fontWeight.semibold,
   },
   header: {
-    padding: 16,
+    padding: spacing.lg,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
@@ -198,46 +198,46 @@ const styles = StyleSheet.create({
   },
   headerLogoCol: {
     flexShrink: 0,
-    marginLeft: 12,
+    marginLeft: spacing.base,
   },
   title: {
     color: colors.text,
-    fontSize: 22,
-    fontWeight: '800',
+    fontSize: fontSize.hero,
+    fontWeight: fontWeight.extrabold,
   },
   sub: {
     color: colors.textMuted,
-    marginTop: 6,
-    fontSize: 14,
+    marginTop: spacing.sm,
+    fontSize: fontSize.bodyLarge,
   },
   statsRow: {
     flexDirection: 'row',
-    marginTop: 10,
+    marginTop: spacing.md,
   },
   stat: {
     color: colors.textMuted,
-    fontSize: 12,
-    marginRight: 16,
+    fontSize: fontSize.caption,
+    marginRight: spacing.lg,
   },
   standings: {
     color: colors.textMuted,
-    marginTop: 8,
-    fontSize: 13,
+    marginTop: spacing.smd,
+    fontSize: fontSize.body,
   },
   listContent: {
-    padding: 16,
-    paddingBottom: 32,
+    padding: spacing.lg,
+    paddingBottom: spacing.xxxl,
   },
   empty: {
     color: colors.textMuted,
     textAlign: 'center',
-    marginTop: 24,
+    marginTop: spacing.xxl,
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    marginBottom: spacing.base,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -248,46 +248,46 @@ const styles = StyleSheet.create({
   },
   driverName: {
     color: colors.text,
-    fontSize: 17,
-    fontWeight: '700',
+    fontSize: fontSize.title,
+    fontWeight: fontWeight.bold,
     flex: 1,
-    marginRight: 8,
+    marginRight: spacing.smd,
   },
   badge: {
     backgroundColor: colors.surfaceMuted,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
+    borderRadius: borderRadius.md,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
     borderWidth: 1,
     borderColor: colors.border,
   },
   badgeText: {
     color: colors.text,
-    fontWeight: '700',
+    fontWeight: fontWeight.bold,
   },
   nationality: {
     color: colors.textMuted,
-    marginTop: 6,
-    fontSize: 14,
+    marginTop: spacing.sm,
+    fontSize: fontSize.bodyLarge,
   },
   miniStandings: {
     color: colors.textMuted,
-    marginTop: 8,
-    fontSize: 13,
+    marginTop: spacing.smd,
+    fontSize: fontSize.body,
   },
   linkBtn: {
     alignSelf: 'flex-start',
-    marginTop: 12,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 8,
+    marginTop: spacing.base,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.base,
+    borderRadius: borderRadius.md,
     backgroundColor: colors.surfaceMuted,
     borderWidth: 1,
     borderColor: colors.border,
   },
   linkText: {
-    color: '#ffffff',
-    fontWeight: '600',
-    fontSize: 14,
+    color: colors.white,
+    fontWeight: fontWeight.semibold,
+    fontSize: fontSize.bodyLarge,
   },
 });

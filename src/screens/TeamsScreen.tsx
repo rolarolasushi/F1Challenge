@@ -11,7 +11,7 @@ import {
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { fetchCurrentTeams } from '../api/f1Api';
 import { TeamLogo } from '../components/TeamLogo';
-import { colors } from '../theme';
+import { borderRadius, colors, fontSize, fontWeight, spacing } from '../theme';
 import type { Team } from '../types/f1';
 import type { TeamsStackParamList } from '../navigation/types';
 
@@ -52,7 +52,7 @@ export function TeamsScreen({ navigation }: Props) {
   if (loading && !refreshing) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#ffffff" />
+        <ActivityIndicator size="large" color={colors.white} />
         <Text style={styles.hint}>Cargando equipos de la temporada actual…</Text>
       </View>
     );
@@ -81,8 +81,8 @@ export function TeamsScreen({ navigation }: Props) {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#ffffff"
-            colors={['#ffffff']}
+            tintColor={colors.white}
+            colors={[colors.white]}
           />
         }
         contentContainerStyle={styles.listContent}
@@ -134,45 +134,45 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
+    padding: spacing.xxl,
   },
   hint: {
     color: colors.textMuted,
-    marginTop: 12,
+    marginTop: spacing.base,
     textAlign: 'center',
   },
   error: {
-    color: '#fca5a5',
+    color: colors.error,
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: spacing.lg,
   },
   retry: {
     backgroundColor: colors.accent,
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 8,
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.md,
+    borderRadius: borderRadius.md,
   },
   retryText: {
-    color: '#fff',
-    fontWeight: '600',
+    color: colors.white,
+    fontWeight: fontWeight.semibold,
   },
   seasonBanner: {
     color: colors.textMuted,
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 4,
-    fontSize: 13,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.base,
+    paddingBottom: spacing.xs,
+    fontSize: fontSize.body,
   },
   listContent: {
-    padding: 16,
-    paddingBottom: 32,
+    padding: spacing.lg,
+    paddingBottom: spacing.xxxl,
     flexGrow: 1,
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
+    borderRadius: borderRadius.xl,
+    padding: spacing.lg,
+    marginBottom: spacing.base,
     borderWidth: 1,
     borderColor: colors.border,
   },
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
   },
   logoCol: {
     flexShrink: 0,
-    marginLeft: 12,
+    marginLeft: spacing.base,
     justifyContent: 'center',
   },
   cardPressed: {
@@ -195,21 +195,21 @@ const styles = StyleSheet.create({
   },
   teamName: {
     color: colors.text,
-    fontSize: 17,
-    fontWeight: '700',
+    fontSize: fontSize.title,
+    fontWeight: fontWeight.bold,
   },
   meta: {
     color: colors.textMuted,
-    marginTop: 6,
-    fontSize: 14,
+    marginTop: spacing.sm,
+    fontSize: fontSize.bodyLarge,
   },
   statsRow: {
     flexDirection: 'row',
-    marginTop: 12,
+    marginTop: spacing.base,
   },
   stat: {
     color: colors.textMuted,
-    fontSize: 12,
-    marginRight: 16,
+    fontSize: fontSize.caption,
+    marginRight: spacing.lg,
   },
 });

@@ -6,7 +6,7 @@ import { TeamsScreen } from '../screens/TeamsScreen';
 import { TeamDriversScreen } from '../screens/TeamDriversScreen';
 import { SearchScreen } from '../screens/SearchScreen';
 import { StandingsScreen } from '../screens/StandingsScreen';
-import { colors } from '../theme';
+import { colors, fontWeight } from '../theme';
 import type { RootTabParamList, TeamsStackParamList } from './types';
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
@@ -30,7 +30,7 @@ function TeamsStackNavigator() {
       screenOptions={{
         headerStyle: { backgroundColor: colors.surface },
         headerTintColor: colors.text,
-        headerTitleStyle: { fontWeight: '700' },
+        headerTitleStyle: { fontWeight: fontWeight.bold },
         contentStyle: { backgroundColor: colors.background },
       }}
     >
@@ -55,7 +55,7 @@ export function RootNavigator() {
         screenOptions={({ route }) => ({
           headerStyle: { backgroundColor: colors.surface },
           headerTintColor: colors.text,
-          headerTitleStyle: { fontWeight: '700' },
+          headerTitleStyle: { fontWeight: fontWeight.bold },
           tabBarStyle: {
             backgroundColor: colors.surface,
             borderTopColor: colors.border,

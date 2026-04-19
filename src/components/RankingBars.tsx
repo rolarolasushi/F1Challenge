@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { colors } from '../theme';
+import { borderRadius, colors, fontSize, fontWeight, spacing } from '../theme';
 
 type Item = { label: string; value: number; sublabel?: string };
 
@@ -112,29 +112,29 @@ export function RankingBars({ title, items, barColor }: Props) {
 
 const styles = StyleSheet.create({
   wrap: {
-    marginBottom: 20,
+    marginBottom: spacing.xl,
   },
   title: {
     color: colors.text,
-    fontSize: 17,
-    fontWeight: '700',
-    marginBottom: 12,
+    fontSize: fontSize.title,
+    fontWeight: fontWeight.bold,
+    marginBottom: spacing.base,
   },
   row: {
-    marginBottom: 14,
+    marginBottom: spacing.mdL,
   },
   labelCol: {
-    marginBottom: 6,
+    marginBottom: spacing.sm,
   },
   label: {
     color: colors.text,
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: fontSize.bodyLarge,
+    fontWeight: fontWeight.semibold,
   },
   sublabel: {
     color: colors.textMuted,
-    fontSize: 12,
-    marginTop: 2,
+    fontSize: fontSize.caption,
+    marginTop: spacing.xxs,
   },
   barArea: {
     flexDirection: 'row',
@@ -143,19 +143,19 @@ const styles = StyleSheet.create({
   barTrack: {
     flex: 1,
     height: 10,
-    borderRadius: 6,
+    borderRadius: borderRadius.sm,
     backgroundColor: colors.surfaceMuted,
     overflow: 'hidden',
   },
   barFill: {
     height: '100%',
-    borderRadius: 6,
+    borderRadius: borderRadius.sm,
   },
   points: {
     color: colors.textMuted,
-    fontSize: 12,
+    fontSize: fontSize.caption,
     width: 64,
-    marginLeft: 10,
+    marginLeft: spacing.md,
     textAlign: 'right',
   },
 });

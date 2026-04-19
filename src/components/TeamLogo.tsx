@@ -1,11 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { TEAM_LOGO_COMPONENTS } from '../constants/teamLogoAssets';
-import { colors } from '../theme';
+import { borderRadius, colors, fontSize, fontWeight, sizes } from '../theme';
 
-/** Tamaño del SVG dentro del área clara */
-const LOGO_SIZE = 56;
-/** Padding alrededor del logo + radio del “badge” */
-const WELL_PADDING = 10;
+const LOGO_SIZE = sizes.logo;
+const WELL_PADDING = sizes.logoWellPadding;
 
 type Props = {
   teamId: string;
@@ -47,14 +45,13 @@ export function TeamLogo({ teamId, teamName }: Props) {
 const styles = StyleSheet.create({
   well: {
     backgroundColor: colors.logoWell,
-    borderRadius: 14,
+    borderRadius: borderRadius.xxl,
     borderWidth: 1,
     borderColor: colors.logoWellBorder,
     padding: WELL_PADDING,
     alignItems: 'center',
     justifyContent: 'center',
-    // Sombra suave para separar del fondo de la card
-    shadowColor: '#000',
+    shadowColor: colors.black,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.12,
     shadowRadius: 2,
@@ -69,15 +66,15 @@ const styles = StyleSheet.create({
   placeholderInner: {
     width: LOGO_SIZE,
     height: LOGO_SIZE,
-    borderRadius: 8,
-    backgroundColor: '#e2e8f0',
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.logoPlaceholder,
     alignItems: 'center',
     justifyContent: 'center',
   },
   placeholderText: {
     color: colors.surface,
-    fontSize: 17,
-    fontWeight: '800',
+    fontSize: fontSize.title,
+    fontWeight: fontWeight.extrabold,
     letterSpacing: 0.5,
   },
 });
