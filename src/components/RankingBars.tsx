@@ -15,8 +15,8 @@ export function RankingBars({ title, items, barColor }: Props) {
   return (
     <View style={styles.wrap}>
       <Text style={styles.title}>{title}</Text>
-      {items.map((item) => (
-        <View key={item.label} style={styles.row}>
+      {items.map((item, index) => (
+        <View key={`${item.label}-${index}`} style={styles.row}>
           <View style={styles.labelCol}>
             <Text style={styles.label} numberOfLines={2}>
               {item.label}
