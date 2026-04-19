@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { fetchCurrentTeams } from '../api/f1Api';
+import { TeamLogo } from '../components/TeamLogo';
 import { colors } from '../theme';
 import type { Team } from '../types/f1';
 import type { TeamsStackParamList } from '../navigation/types';
@@ -51,7 +52,7 @@ export function TeamsScreen({ navigation }: Props) {
   if (loading && !refreshing) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color={colors.accent} />
+        <ActivityIndicator size="large" color="#ffffff" />
         <Text style={styles.hint}>Cargando equipos de la temporada actual…</Text>
       </View>
     );
@@ -77,7 +78,12 @@ export function TeamsScreen({ navigation }: Props) {
         data={teams}
         keyExtractor={(item) => item.teamId}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.accent} />
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor="#ffffff"
+            colors={['#ffffff']}
+          />
         }
         contentContainerStyle={styles.listContent}
         renderItem={({ item }) => (
@@ -90,18 +96,25 @@ export function TeamsScreen({ navigation }: Props) {
               })
             }
           >
-            <Text style={styles.teamName}>{item.teamName}</Text>
-            <Text style={styles.meta}>
-              {item.teamNationality}
-              {item.firstAppeareance ? ` · Desde ${item.firstAppeareance}` : ''}
-            </Text>
-            <View style={styles.statsRow}>
-              <Text style={styles.stat}>
-                CC: {item.constructorsChampionships ?? '—'}
-              </Text>
-              <Text style={styles.stat}>
-                PC: {item.driversChampionships ?? '—'}
-              </Text>
+            <View style={styles.cardRow}>
+              <View style={styles.cardTextCol}>
+                <Text style={styles.teamName}>{item.teamName}</Text>
+                <Text style={styles.meta}>
+                  {item.teamNationality}
+                  {item.firstAppeareance ? ` · Desde ${item.firstAppeareance}` : ''}
+                </Text>
+                <View style={styles.statsRow}>
+                  <Text style={styles.stat}>
+                    CC: {item.constructorsChampionships ?? '—'}
+                  </Text>
+                  <Text style={styles.stat}>
+                    PC: {item.driversChampionships ?? '—'}
+                  </Text>
+                </View>
+              </View>
+              <View style={styles.logoCol}>
+                <TeamLogo teamId={item.teamId} teamName={item.teamName} />
+              </View>
             </View>
           </Pressable>
         )}
@@ -117,6 +130,7 @@ const styles = StyleSheet.create({
   },
   centered: {
     flex: 1,
+    width: '100%',
     backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
@@ -152,6 +166,7 @@ const styles = StyleSheet.create({
   listContent: {
     padding: 16,
     paddingBottom: 32,
+    flexGrow: 1,
   },
   card: {
     backgroundColor: colors.surface,
@@ -160,6 +175,19 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     borderWidth: 1,
     borderColor: colors.border,
+  },
+  cardRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  cardTextCol: {
+    flex: 1,
+    minWidth: 0,
+  },
+  logoCol: {
+    flexShrink: 0,
+    marginLeft: 12,
+    justifyContent: 'center',
   },
   cardPressed: {
     opacity: 0.92,

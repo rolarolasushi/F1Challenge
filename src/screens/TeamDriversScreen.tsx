@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { fetchCurrentTeamDrivers } from '../api/f1Api';
+import { TeamLogo } from '../components/TeamLogo';
 import { colors } from '../theme';
 import type { TeamsStackParamList } from '../navigation/types';
 
@@ -71,7 +72,7 @@ export function TeamDriversScreen({ route }: Props) {
   if (loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color={colors.accent} />
+        <ActivityIndicator size="large" color="#ffffff" />
       </View>
     );
   }
@@ -90,24 +91,31 @@ export function TeamDriversScreen({ route }: Props) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>{teamName}</Text>
-        {teamMeta ? (
-          <>
-            <Text style={styles.sub}>
-              {teamMeta.teamNationality}
-              {season ? ` · ${season}` : ''}
-            </Text>
-            <View style={styles.statsRow}>
-              <Text style={styles.stat}>CC: {teamMeta.constructorsChampionships ?? '—'}</Text>
-              <Text style={styles.stat}>PC: {teamMeta.driversChampionships ?? '—'}</Text>
-            </View>
-            {teamMeta.position != null && teamMeta.points != null ? (
-              <Text style={styles.standings}>
-                Clasificación constructores: P{teamMeta.position} · {teamMeta.points} pts
-              </Text>
+        <View style={styles.headerRow}>
+          <View style={styles.headerTextCol}>
+            <Text style={styles.title}>{teamName}</Text>
+            {teamMeta ? (
+              <>
+                <Text style={styles.sub}>
+                  {teamMeta.teamNationality}
+                  {season ? ` · ${season}` : ''}
+                </Text>
+                <View style={styles.statsRow}>
+                  <Text style={styles.stat}>CC: {teamMeta.constructorsChampionships ?? '—'}</Text>
+                  <Text style={styles.stat}>PC: {teamMeta.driversChampionships ?? '—'}</Text>
+                </View>
+                {teamMeta.position != null && teamMeta.points != null ? (
+                  <Text style={styles.standings}>
+                    Clasificación constructores: P{teamMeta.position} · {teamMeta.points} pts
+                  </Text>
+                ) : null}
+              </>
             ) : null}
-          </>
-        ) : null}
+          </View>
+          <View style={styles.headerLogoCol}>
+            <TeamLogo teamId={teamId} teamName={teamName} />
+          </View>
+        </View>
       </View>
       <FlatList
         data={drivers}
@@ -154,6 +162,7 @@ const styles = StyleSheet.create({
   },
   centered: {
     flex: 1,
+    width: '100%',
     backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
@@ -178,6 +187,18 @@ const styles = StyleSheet.create({
     padding: 16,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  headerTextCol: {
+    flex: 1,
+    minWidth: 0,
+  },
+  headerLogoCol: {
+    flexShrink: 0,
+    marginLeft: 12,
   },
   title: {
     color: colors.text,
@@ -265,7 +286,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   linkText: {
-    color: colors.accent,
+    color: '#ffffff',
     fontWeight: '600',
     fontSize: 14,
   },

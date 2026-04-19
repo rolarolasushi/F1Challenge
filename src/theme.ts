@@ -12,4 +12,7 @@ export const colors = {
   bronze: '#d97706',
   barDrivers: '#3b82f6',
   barConstructors: '#22c55e',
+  /** Fondo claro para logos sobre cards oscuras */
+  logoWell: '#f8fafc',
+  logoWellBorder: '#e2e8f0',
 };
